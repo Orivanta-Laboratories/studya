@@ -1,13 +1,7 @@
 import { z } from "zod";
 
+import { HTTP_STATUS } from "../http";
 import { recordId } from "./events";
-
-const HTTP_STATUS = {
-	badRequest: 400,
-	forbidden: 403,
-	notFound: 404,
-	conflict: 409,
-} as const;
 
 const eventData = z.object({ eventId: recordId });
 
@@ -30,6 +24,11 @@ export const sessionErrors = {
 	EVENT_IN_FUTURE: { status: HTTP_STATUS.badRequest, data: eventData },
 	EVENT_BEFORE_START: { status: HTTP_STATUS.badRequest, data: eventData },
 	DEEP_LOCK_CANNOT_PAUSE: { status: HTTP_STATUS.badRequest, data: eventData },
+	PAUSE_LIMIT_REACHED: { status: HTTP_STATUS.badRequest, data: eventData },
+	EMERGENCY_UNLOCKS_USED_UP: {
+		status: HTTP_STATUS.forbidden,
+		data: eventData,
+	},
 } as const;
 
 export type SessionErrorCode = keyof typeof sessionErrors;

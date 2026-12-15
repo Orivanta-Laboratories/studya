@@ -32,3 +32,25 @@ export function addDays(day: string, days: number): string {
 	date.setUTCDate(date.getUTCDate() + days);
 	return date.toISOString().slice(0, ISO_DATE_LENGTH);
 }
+
+export const DAYS_PER_WEEK = 7;
+const MONDAY_OFFSET = 6;
+const FIRST_OF_MONTH = "01";
+const YEAR_MONTH_PREFIX_LENGTH = "YYYY-MM-".length;
+
+export function startOfLocalWeek(time: Date, timezone: string): string {
+	const today = localDate(time, timezone);
+	const daysSinceMonday =
+		(startOfUtcDay(today).getUTCDay() + MONDAY_OFFSET) % DAYS_PER_WEEK;
+	return addDays(today, -daysSinceMonday);
+}
+
+export function startOfLocalMonth(time: Date, timezone: string): string {
+	return `${localDate(time, timezone).slice(0, YEAR_MONTH_PREFIX_LENGTH)}${FIRST_OF_MONTH}`;
+}
+
+export function weekDays(weekStart: string): string[] {
+	return Array.from({ length: DAYS_PER_WEEK }, (_, index) =>
+		addDays(weekStart, index),
+	);
+}

@@ -9,9 +9,29 @@ import {
 	studySession,
 	subject,
 } from "@studya/db/schema/study";
-import { and, eq, gte, inArray, isNull, lt, or } from "drizzle-orm";
+import {
+	and,
+	count,
+	desc,
+	eq,
+	gte,
+	inArray,
+	isNull,
+	lt,
+	ne,
+	or,
+	sql,
+} from "drizzle-orm";
 
-import { addDays, isValidTimezone, localDate, startOfUtcDay } from "../time";
+import {
+	addDays,
+	DAYS_PER_WEEK,
+	isValidTimezone,
+	localDate,
+	startOfLocalWeek,
+	startOfUtcDay,
+} from "../time";
+import { byTime, computeTotals } from "./clock";
 import { SessionError } from "./errors";
 import {
 	type ClientEvent,
@@ -21,8 +41,10 @@ import {
 import {
 	COUNTED_STATUSES,
 	checkEvents,
+	checkPauseLimit,
 	computeStreak,
-	computeTotals,
+	EMERGENCY_UNLOCK_RULES,
+	emergencyUnlocksLeft,
 	type FinishedStatus,
 	isInFuture,
 	type LockMode,
@@ -182,7 +204,7 @@ async function loadEvents(tx: Tx, sessionId: string) {
 }
 
 function parseEvents(
-	rows: Awaited<ReturnType<typeof loadEvents>>,
+	rows: ReadonlyArray<typeof sessionEvent.$inferSelect>,
 ): SessionEvent[] {
 	return sessionEventSchema.array().parse(rows);
 }
@@ -208,7 +230,9 @@ async function saveEvents(
 		session.deviceId,
 	);
 	const freshIds = new Set(fresh.map((event) => event.id));
+	checkPauseLimit(kept, freshIds);
 	const newKept = kept.filter((event) => freshIds.has(event.id));
+	await checkEmergencyUnlocks(tx, session, newKept);
 	const newIgnored = ignored.filter((event) => freshIds.has(event.id));
 	const rows = [
 		...newKept.map((event) => ({
@@ -229,6 +253,74 @@ async function saveEvents(
 		accepted: newKept.length,
 		duplicates: incoming.length - fresh.length,
 		ignored: newIgnored.length,
+	};
+}
+
+function localDay(column: typeof sessionEvent.occurredAt, timezone: string) {
+	return sql<string>`(${column} at time zone ${timezone})::date`;
+}
+
+export async function countEmergencyUnlocks(
+	db: Db,
+	userId: string,
+	timezone: string,
+	now: Date,
+): Promise<number> {
+	const weekStart = startOfLocalWeek(now, timezone);
+	const [row] = await db
+		.select({ used: count() })
+		.from(sessionEvent)
+		.innerJoin(studySession, eq(studySession.id, sessionEvent.sessionId))
+		.where(
+			and(
+				eq(studySession.userId, userId),
+				eq(sessionEvent.kind, "emergency_unlock"),
+				isNull(sessionEvent.ignoredReason),
+				gte(
+					sessionEvent.occurredAt,
+					startOfUtcDay(addDays(weekStart, -SESSION_RULES.maxUtcOffsetDays)),
+				),
+				gte(localDay(sessionEvent.occurredAt, timezone), weekStart),
+			),
+		);
+	return row?.used ?? 0;
+}
+
+async function checkEmergencyUnlocks(
+	tx: Tx,
+	session: StudySession,
+	newEvents: SessionEvent[],
+) {
+	const unlocks = newEvents.filter(
+		(event) => event.kind === "emergency_unlock",
+	);
+	const first = unlocks[0];
+	if (!first) return;
+	const used = await countEmergencyUnlocks(
+		tx,
+		session.userId,
+		session.timezone,
+		first.occurredAt,
+	);
+	const over = unlocks[emergencyUnlocksLeft(used)];
+	if (over) {
+		throw new SessionError("EMERGENCY_UNLOCKS_USED_UP", { eventId: over.id });
+	}
+}
+
+export async function getEmergencyAllowance(
+	db: Db,
+	userId: string,
+	timezone: string,
+	now: Date,
+) {
+	if (!isValidTimezone(timezone)) throw new SessionError("INVALID_TIMEZONE");
+	const used = await countEmergencyUnlocks(db, userId, timezone, now);
+	return {
+		perWeek: EMERGENCY_UNLOCK_RULES.perWeek,
+		used,
+		left: emergencyUnlocksLeft(used),
+		resetsOn: addDays(startOfLocalWeek(now, timezone), DAYS_PER_WEEK),
 	};
 }
 
@@ -425,4 +517,116 @@ export async function rebuildStreak(db: Db, userId: string) {
 		.insert(streak)
 		.values({ userId, ...result })
 		.onConflictDoUpdate({ target: streak.userId, set: result });
+}
+
+export const HISTORY_LIMITS = {
+	defaultPageSize: 20,
+	maxPageSize: 50,
+} as const;
+
+const LISTED_STATUSES = COUNTED_STATUSES;
+
+const sessionWithSubject = {
+	session: studySession,
+	subject: { id: subject.id, name: subject.name },
+};
+
+export type HistoryCursor = { startedAt: Date; id: string };
+
+export async function listSessions(
+	db: Db,
+	userId: string,
+	input: { cursor: HistoryCursor | null; limit: number },
+) {
+	const rows = await db
+		.select(sessionWithSubject)
+		.from(studySession)
+		.innerJoin(subject, eq(subject.id, studySession.subjectId))
+		.where(
+			and(
+				eq(studySession.userId, userId),
+				inArray(studySession.status, LISTED_STATUSES),
+				input.cursor
+					? or(
+							lt(studySession.startedAt, input.cursor.startedAt),
+							and(
+								eq(studySession.startedAt, input.cursor.startedAt),
+								lt(studySession.id, input.cursor.id),
+							),
+						)
+					: undefined,
+			),
+		)
+		.orderBy(desc(studySession.startedAt), desc(studySession.id))
+		.limit(input.limit + 1);
+
+	const items = rows.slice(0, input.limit);
+	const last = items.at(-1);
+	return {
+		items,
+		nextCursor:
+			rows.length > input.limit && last
+				? { startedAt: last.session.startedAt, id: last.session.id }
+				: null,
+	};
+}
+
+export async function getSessionDetail(
+	db: Db,
+	userId: string,
+	sessionId: string,
+) {
+	const [row] = await db
+		.select(sessionWithSubject)
+		.from(studySession)
+		.innerJoin(subject, eq(subject.id, studySession.subjectId))
+		.where(and(eq(studySession.id, sessionId), eq(studySession.userId, userId)))
+		.limit(1);
+	if (!row) throw new SessionError("SESSION_NOT_FOUND");
+
+	const events = parseEvents(
+		await db
+			.select()
+			.from(sessionEvent)
+			.where(
+				and(
+					eq(sessionEvent.sessionId, sessionId),
+					isNull(sessionEvent.ignoredReason),
+				),
+			),
+	).sort(byTime);
+
+	return {
+		...row,
+		events,
+		personalBest: await isPersonalBest(db, userId, row.session),
+	};
+}
+
+async function isPersonalBest(
+	db: Db,
+	userId: string,
+	session: StudySession,
+): Promise<boolean> {
+	if (
+		session.studiedSeconds === 0 ||
+		!LISTED_STATUSES.some((status) => status === session.status)
+	) {
+		return false;
+	}
+	const [better] = await db
+		.select({ id: studySession.id })
+		.from(studySession)
+		.where(
+			and(
+				eq(studySession.userId, userId),
+				eq(studySession.type, session.type),
+				ne(studySession.id, session.id),
+				inArray(studySession.status, LISTED_STATUSES),
+				gte(studySession.studiedSeconds, session.studiedSeconds),
+				lt(studySession.startedAt, session.startedAt),
+			),
+		)
+		.limit(1);
+	return better === undefined;
 }
