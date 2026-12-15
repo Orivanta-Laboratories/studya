@@ -1,11 +1,7 @@
 import type { lockMode, sessionStatus } from "@studya/db/schema/study";
 
-import {
-	addDays,
-	MS_PER_MINUTE,
-	MS_PER_SECOND,
-	SECONDS_PER_MINUTE,
-} from "../time";
+import { addDays, MS_PER_MINUTE, SECONDS_PER_MINUTE } from "../time";
+import { byTime } from "./clock";
 import { SessionError } from "./errors";
 import type { ClientEvent, SessionEvent, TransferredEvent } from "./events";
 
@@ -19,27 +15,25 @@ export const SESSION_RULES = {
 	maxUtcOffsetDays: 1,
 } as const;
 
+export const FLOW_RULES = {
+	maxPauses: 2,
+	pauseAutoResumeMinutes: 3,
+	breakMinutes: 5,
+} as const;
+
+export const EMERGENCY_UNLOCK_RULES = {
+	perWeek: 2,
+} as const;
+
 export const COUNTED_STATUSES = [
 	"completed",
 	"ended_early",
 ] as const satisfies FinishedStatus[];
 
-const CLOCK_STOPPING_KINDS = new Set<SessionEvent["kind"]>([
-	"pause",
-	"break_start",
-	"interrupted",
-]);
-const CLOCK_RESTARTING_KINDS = new Set<SessionEvent["kind"]>([
-	"resume",
-	"break_end",
-]);
 const DEEP_LOCK_FORBIDDEN_KINDS = new Set<SessionEvent["kind"]>([
 	"pause",
 	"break_start",
 ]);
-
-const byTime = (a: SessionEvent, b: SessionEvent) =>
-	a.occurredAt.getTime() - b.occurredAt.getTime() || a.id.localeCompare(b.id);
 
 export function isInFuture(time: Date, now: Date): boolean {
 	return time.getTime() > now.getTime() + SESSION_RULES.clockSkewMs;
@@ -66,6 +60,23 @@ export function checkEvents(
 	}
 }
 
+export function checkPauseLimit(
+	events: SessionEvent[],
+	freshIds: ReadonlySet<string>,
+): void {
+	const pauses = [...events]
+		.sort(byTime)
+		.filter((event) => event.kind === "pause");
+	const over = pauses
+		.slice(FLOW_RULES.maxPauses)
+		.find((event) => freshIds.has(event.id));
+	if (over) throw new SessionError("PAUSE_LIMIT_REACHED", { eventId: over.id });
+}
+
+export function emergencyUnlocksLeft(usedThisWeek: number): number {
+	return Math.max(0, EMERGENCY_UNLOCK_RULES.perWeek - usedThisWeek);
+}
+
 function isTransfer(event: SessionEvent): event is TransferredEvent {
 	return event.kind === "transferred";
 }
@@ -90,42 +101,6 @@ export function splitByTrackingDevice(
 		}
 	}
 	return { kept, ignored };
-}
-
-export function computeTotals(
-	session: {
-		startedAt: Date;
-		endedAt: Date;
-		plannedMinutes: number;
-		extendedMinutes: number;
-	},
-	events: SessionEvent[],
-): { studiedSeconds: number; pages: number } {
-	let studiedMs = 0;
-	let pages = 0;
-	let studying = true;
-	let since = session.startedAt.getTime();
-	const end = session.endedAt.getTime();
-
-	for (const event of [...events].sort(byTime)) {
-		const at = Math.min(event.occurredAt.getTime(), end);
-		if (event.kind === "pages_logged") pages += event.data.pages;
-		if (CLOCK_STOPPING_KINDS.has(event.kind) && studying) {
-			studiedMs += at - since;
-			studying = false;
-		} else if (CLOCK_RESTARTING_KINDS.has(event.kind) && !studying) {
-			since = at;
-			studying = true;
-		}
-	}
-	if (studying) studiedMs += Math.max(0, end - since);
-
-	const capSeconds =
-		(session.plannedMinutes + session.extendedMinutes) * SECONDS_PER_MINUTE;
-	return {
-		studiedSeconds: Math.min(Math.floor(studiedMs / MS_PER_SECOND), capSeconds),
-		pages,
-	};
 }
 
 export type StreakSession = {
