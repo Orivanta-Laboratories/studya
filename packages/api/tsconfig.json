@@ -1,12 +1,19 @@
 {
-  "extends": "@studya/config/tsconfig.base.json",
-  "compilerOptions": {
-    "composite": true,
-    "declaration": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": true,
-    "outDir": "dist"
-  },
-  "include": ["src/**/*.ts"],
-  "references": [{ "path": "../db" }, { "path": "../auth" }]
+	"extends": "@studya/config/tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"declaration": true,
+		"declarationMap": true,
+		"emitDeclarationOnly": true,
+		"outDir": "dist"
+	},
+	"include": ["src/**/*.ts"],
+	"references": [
+		{
+			"path": "../db"
+		},
+		{
+			"path": "../auth"
+		}
+	]
 }

@@ -1,23 +1,18 @@
-# Dependencies
 node_modules
 .pnp
 .pnp.js
 
-# Build outputs
 dist
 build
 *.tsbuildinfo
 
-# Generated files
 apps/web/src/routeTree.gen.ts
 local.db
 local.db-*
 
-# Environment variables
 .env
 .env*.local
 
-# IDEs and editors
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -29,7 +24,6 @@ local.db-*
 *~
 .DS_Store
 
-# Logs
 logs
 .evlog/
 *.log
@@ -39,19 +33,15 @@ yarn-error.log*
 lerna-debug.log*
 .pnpm-debug.log*
 
-# Turbo
 .turbo
 .nx
 
-# Better-T-Stack
 .alchemy
 .vercel
 
-# Testing
 coverage
 .nyc_output
 
-# Misc
 *.tgz
 .cache
 tmp
