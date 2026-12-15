@@ -1,3 +1,52 @@
 @import "tailwindcss";
 @import "uniwind";
 @import "heroui-native/styles";
+
+@layer theme {
+	:root {
+		@variant dark {
+			--background: #000000;
+			--foreground: #ffffff;
+			--surface: #1c1c1c;
+			--surface-foreground: #ffffff;
+			--surface-secondary: #2a2a2a;
+			--surface-secondary-foreground: #bdbdbd;
+			--surface-tertiary: #3a3a3a;
+			--surface-tertiary-foreground: #ffffff;
+			--muted: #9c9c9c;
+			--accent: #f7941d;
+			--accent-foreground: #000000;
+			--border: #5a5a5a;
+			--separator: #1c1c1c;
+			--subtle-foreground: #d0d0d0;
+			--track: rgb(255 255 255 / 25%);
+			--scrim: rgb(0 0 0 / 40%);
+		}
+
+		@variant light {
+			--background: #ffffff;
+			--foreground: #141414;
+			--surface: #f2f2f2;
+			--surface-foreground: #141414;
+			--surface-secondary: #e0e0e0;
+			--surface-secondary-foreground: #555555;
+			--surface-tertiary: #e6e6e6;
+			--surface-tertiary-foreground: #141414;
+			--muted: #666666;
+			--accent: #f7941d;
+			--accent-foreground: #0a0a0a;
+			--border: #bdbdbd;
+			--separator: #e6e6e6;
+			--subtle-foreground: #444444;
+			--track: rgb(20 20 20 / 15%);
+			--scrim: rgb(255 255 255 / 85%);
+		}
+	}
+}
+
+@theme inline {
+	--color-subtle-foreground: var(--subtle-foreground);
+	--color-track: var(--track);
+	--color-scrim: var(--scrim);
+	--color-accent-pressed: color-mix(in oklab, var(--accent) 85%, white 15%);
+}
