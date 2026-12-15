@@ -31,3 +31,6 @@ docker-compose.yml
 local.db
 local.db-*
 .data
+
+# Design reference files, not needed at runtime
+design

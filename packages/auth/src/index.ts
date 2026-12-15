@@ -3,6 +3,7 @@ import { expo } from "@better-auth/expo";
 import type { Database } from "@studya/db";
 import * as schema from "@studya/db/schema/auth";
 import { betterAuth } from "better-auth";
+import { username } from "better-auth/plugins";
 
 export type AuthConfig = {
   BETTER_AUTH_URL: string;
@@ -28,6 +29,15 @@ export function createAuth(
       "http://localhost:8081",
     ],
     emailAndPassword: { enabled: true },
+    user: {
+      // `input: false` means the login endpoints can't set these. They will
+      // only change through our own API, where we validate them.
+      additionalFields: {
+        timezone: { type: "string", required: true, defaultValue: "UTC", input: false },
+        isPrivate: { type: "boolean", required: true, defaultValue: false, input: false },
+        metadata: { type: "json", required: false, input: false },
+      },
+    },
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     advanced: {
@@ -37,7 +47,7 @@ export function createAuth(
         httpOnly: true,
       },
     },
-    plugins: [expo()],
+    plugins: [expo(), username()],
   });
 }
 

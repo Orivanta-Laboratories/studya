@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Profile (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(255,255,255,0.92)}
+.k{font-size:13px;font-weight:500;color:#1A1A1A;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#141414;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#FFFFFF;border-top:1px solid #E6E6E6;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#666666;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#141414}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#E0E0E0;color:#555555;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#0A0A0A;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#0A0A0A;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #BDBDBD;color:#141414;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(255,255,255,0.8)}
+.ghost:hover{color:#141414;border-color:#666666}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #BDBDBD;background:rgba(255,255,255,0.85);color:#141414;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.lab{font-size:13px;font-weight:500;color:#333333}
+.in{height:52px;width:100%;box-sizing:border-box;background:#F1F1F1;border:1px solid #D9D9D9;border-radius:14px;color:#141414;padding:0 16px;font:15px Poppins,sans-serif}
+.in::placeholder{color:#8A8A8A}
+.in:focus{outline:none;border-color:#F7941D}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;border-bottom:1px solid #E6E6E6;color:#141414;text-decoration:none}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#666666;padding:12px 0 2px}
+.sw{width:50px;height:30px;border-radius:15px;background:#CCCCCC;border:none;position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFD}
+.sw.on{background:#F7941D}
+.sw.on span{left:23px}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #CCCCCC;background:transparent;color:#141414;font:500 14px Poppins,sans-serif;cursor:pointer}
+.chip.on{border-color:#F7941D;color:#F7941D;background:rgba(247,148,29,.1)}
+.follow{height:34px;padding:0 16px;border-radius:17px;border:none;background:#F7941D;color:#0A0A0A;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.following{height:34px;padding:0 14px;border-radius:17px;border:1.5px solid #CCCCCC;background:transparent;color:#141414;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:#F1F1F1;border:1px solid #E0E0E0}
+.seg button{height:40px;border-radius:10px;border:none;background:transparent;color:#555555;font:600 14px Poppins,sans-serif;cursor:pointer}
+.seg button.on{background:#F7941D;color:#0A0A0A}
+.mut{color:#666666}
+.dot{width:8px;height:8px;border-radius:4px;background:#CCCCCC}
+.dot.on{width:22px;background:#F7941D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; color: #141414; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: #CCCCCC; filter: grayscale(1) brightness(1.08); display: flex; align-items: flex-start; justify-content: center; padding-top: 76px; box-sizing: border-box; color: #444444; font-size: 12px">Drop their photo here</div>
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: rgba(255,255,255,0.65)"></div>
+<div style="position: absolute; left: 12px; right: 12px; top: 12px; height: 48px; display: flex; align-items: center; justify-content: space-between; z-index: 2"><a href="Main-light.dc.html" class="round" aria-label="Back" style="text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span class="ov" style="font-weight: 600; font-size: 16px"></span><button class="round" aria-label="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle><circle cx="19" cy="12" r="1" fill="currentColor"></circle></svg></button></div>
+<div class="ov" style="position: absolute; left: 24px; right: 24px; top: 70px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 84px; height: 84px; border-radius: 50%; background: #D6D6D6; border: 2px solid #F7941D; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 30px; color: #141414; flex-shrink: 0">AK</div>
+<div class="ov"><div style="font-size: 26px; font-weight: 700; line-height: 1.15">Amara Kayitesi</div><div style="font-size: 13px; font-weight: 500; color: #333333; margin-top: 4px; line-height: 1.45">@amara.studies · Quant Finance, Year 3</div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%">
+<a href="Followers-light.dc.html" style="color: #141414; text-decoration: none"><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Followers</span><span class="v">1,204</span></div></a><a href="Followers-light.dc.html" style="color: #141414; text-decoration: none"><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Following</span><span class="v">388</span></div></a><div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">This Week</span><span class="v">18 h</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%"><button class="cta" style="border: none; font-family: Poppins, sans-serif; cursor: pointer">Follow</button><a href="Chat-light.dc.html" class="ghost">Message</a></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Streak</span><span class="v">41 days</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">Rank</span><div style="display: flex; align-items: center; gap: 8px"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4l9 5"></path><path d="M3 12h10"></path><path d="M3 20l9-5"></path></svg><span class="v" style="font-size: 20px">#1 in Quant Nerds</span><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M21 4l-9 5"></path><path d="M21 12H11"></path><path d="M21 20l-9-5"></path></svg></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="position: relative; width: 200px; height: 70px">
+<svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true" style="display: block">
+<path d="M2 2V68H198" fill="none" stroke="#141414" stroke-width="2"></path>
+<polyline points="6.0,7.1 14.2,27.2 22.3,37.9 30.5,43.7 38.7,46.7 46.9,48.4 55.0,49.3 63.2,49.7 71.4,50.0 79.6,50.1 87.7,50.2 95.9,50.2 104.1,50.3 112.3,50.3 120.4,50.3 128.6,50.3 136.8,50.3 145.0,50.3 153.1,50.3 161.3,50.3 169.5,50.3 177.7,50.3 185.8,50.3 194.0,50.3" fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="3 4"></polyline>
+<polyline points="6.0,8.7 14.2,22.5 22.3,32.5 30.5,39.9 38.7,45.3 46.9,49.2 55.0,52.1 63.2,54.2 71.4,55.8 79.6,56.9 87.7,57.7 95.9,58.4 104.1,58.8 112.3,59.1 120.4,59.4 128.6,59.5 136.8,59.7 145.0,59.7 153.1,59.8 161.3,59.9 169.5,59.9 177.7,59.9 185.8,59.9 194.0,60.0" fill="none" stroke="#F7941D" stroke-width="3" stroke-linecap="round"></polyline>
+</svg>
+<div style="position: absolute; right: 0; top: 0; font-size: 9px; line-height: 1.35; text-align: left">
+<div style="color: #141414">- - Last week</div><div style="color: #F7941D">— This week</div></div>
+</div>
+<span style="font-size: 11px; font-weight: 500; color: #1A1A1A">Hours vs Days</span>
+</div>
+</div>
+<a href="SessionDetail-light.dc.html" style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,0.92); border: 1px solid #CCCCCC; color: #141414; text-decoration: none">
+<div style="width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="13.5" rx="9" ry="3.2"></ellipse><path d="M12 12l4.5-6.5"></path><circle cx="16.8" cy="5.2" r="1.3" fill="currentColor"></circle></svg></div><div style="flex: 1; min-width: 0; text-align: left"><div style="font-size: 14px; font-weight: 600">Quantum Finance</div><div class="mut" style="font-size: 12px; color: #444444">Today · 3 h · 45 pages</div></div><span style="display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Log out</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.k{font-size:13px;font-weight:500;color:#F2F2F2;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#FFFFFF;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#000;border-top:1px solid #1C1C1C;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#9C9C9C;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#fff}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#000;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#2A2A2A;color:#BDBDBD;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#000;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #5A5A5A;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(0,0,0,.35)}
+.ghost:hover{color:#fff;border-color:#9C9C9C}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #5A5A5A;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.lab{font-size:13px;font-weight:500;color:#E0E0E0}
+.in{height:52px;width:100%;box-sizing:border-box;background:#161616;border:1px solid #2E2E2E;border-radius:14px;color:#fff;padding:0 16px;font:15px Poppins,sans-serif}
+.in::placeholder{color:#8A8A8A}
+.in:focus{outline:none;border-color:#F7941D}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;border-bottom:1px solid #1C1C1C;color:#fff;text-decoration:none}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9C9C9C;padding:12px 0 2px}
+.sw{width:50px;height:30px;border-radius:15px;background:#3A3A3A;border:none;position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff}
+.sw.on{background:#F7941D}
+.sw.on span{left:23px}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #3A3A3A;background:transparent;color:#fff;font:500 14px Poppins,sans-serif;cursor:pointer}
+.chip.on{border-color:#F7941D;color:#F7941D;background:rgba(247,148,29,.1)}
+.follow{height:34px;padding:0 16px;border-radius:17px;border:none;background:#F7941D;color:#000;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.following{height:34px;padding:0 14px;border-radius:17px;border:1.5px solid #3A3A3A;background:transparent;color:#fff;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:#161616;border:1px solid #2A2A2A}
+.seg button{height:40px;border-radius:10px;border:none;background:transparent;color:#BDBDBD;font:600 14px Poppins,sans-serif;cursor:pointer}
+.seg button.on{background:#F7941D;color:#000}
+.mut{color:#9C9C9C}
+.dot{width:8px;height:8px;border-radius:4px;background:#3A3A3A}
+.dot.on{width:22px;background:#F7941D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #000; color: #fff; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: #3A3A3A; filter: grayscale(1) brightness(0.25); display: flex; align-items: flex-start; justify-content: center; padding-top: 76px; box-sizing: border-box; color: #D0D0D0; font-size: 12px">Settings in background</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 32px; border-radius: 28px 28px 0 0; background: #141414; border-top: 1px solid #2A2A2A; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="width: 40px; height: 5px; border-radius: 3px; background: #3A3A3A"></span>
+<div style="width: 60px; height: 60px; border-radius: 50%; border: 2.5px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center"><svg width="33" height="33" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4"></path><path d="M10 8l-4 4 4 4"></path><path d="M6 12h10"></path></svg></div>
+<div class="ov"><div style="font-size: 22px; font-weight: 700; line-height: 1.15">Log out of Studya?</div><div style="font-size: 13px; font-weight: 500; color: #E0E0E0; margin-top: 4px; line-height: 1.45">Your streak keeps counting. Scheduled locks stay on this phone.</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%"><a href="Login.dc.html" class="cta">Log out</a><a href="Settings.dc.html" class="ghost">Cancel</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

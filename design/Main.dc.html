@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Feed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.k{font-size:13px;font-weight:500;color:#F2F2F2;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#FFFFFF;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#000;border-top:1px solid #1C1C1C;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#9C9C9C;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#fff}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#000;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#2A2A2A;color:#BDBDBD;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#000;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #5A5A5A;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(0,0,0,.35)}
+.ghost:hover{color:#fff;border-color:#9C9C9C}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #5A5A5A;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #000; color: #fff; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; bottom: 84px; background: #3A3A3A; filter: grayscale(1) brightness(0.55); display: flex; align-items: flex-start; justify-content: center; padding-top: 136px; box-sizing: border-box; color: #D0D0D0; font-size: 12px">Drop the study photo here</div>
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 84px; background: rgba(0,0,0,0.18)"></div>
+<div style="position: absolute; left: 16px; right: 12px; top: 12px; display: flex; align-items: center; justify-content: space-between">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-family: Poppins, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: #fff"><svg width="27" height="27" viewBox="0 0 100 100" role="img" aria-label="Studya"><g transform="rotate(-28 50 50)"><ellipse cx="50" cy="50" rx="46" ry="17" fill="none" stroke="#F7941D" stroke-width="3.5" opacity="0.55"></ellipse></g><path d="M68 31 A18 18 0 1 0 50 50 A18 18 0 1 1 32 69" fill="none" stroke="#F7941D" stroke-width="10" stroke-linecap="round"></path><circle cx="86" cy="27" r="6" fill="#F7941D"></circle></svg>studya<span style="color: #F7941D; margin-left: -5px">.</span></span>
+<div style="display: flex; gap: 4px"><a href="Notifications.dc.html" aria-label="Notifications" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; position: relative"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 4px; background: #F7941D"></span></a><a href="Messages.dc.html" aria-label="Messages" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg></a></div>
+</div>
+<header style="position: absolute; left: 16px; right: 16px; top: 68px; display: flex; align-items: center; gap: 10px">
+<div style="width: 38px; height: 38px; border-radius: 50%; background: #4A4A4A; border: 2px solid #F7941D; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; flex-shrink: 0">AK</div><div class="ov" style="flex: 1; min-width: 0"><a href="UserProfile.dc.html" style="font-weight: 600; font-size: 15px; color: #fff; text-decoration: none">Amara Kayitesi</a><div style="font-size: 12px; color: #E0E0E0">2h ago · Kigali</div></div>
+<button style="height: 34px; padding: 0 16px; border-radius: 17px; border: 1.5px solid #F7941D; background: rgba(0,0,0,.3); color: #F7941D; font: 600 13px Poppins, sans-serif; cursor: pointer">Follow</button><a href="PostOptions.dc.html" aria-label="More options" style="width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="19" cy="12" r="1.2" fill="currentColor"></circle></svg></a>
+</header>
+<div class="ov" style="position: absolute; left: 36px; right: 36px; top: 176px; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center">
+<div style="width: 62px; height: 62px; border-radius: 50%; border: 2.5px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="13.5" rx="9" ry="3.2"></ellipse><path d="M12 12l4.5-6.5"></path><circle cx="16.8" cy="5.2" r="1.3" fill="currentColor"></circle></svg></div>
+<div><a href="SessionDetail.dc.html" style="display: block; font-size: 26px; font-weight: 700; line-height: 1.15; color: #fff; text-decoration: none">Quantum Finance</a><div style="font-size: 13px; font-weight: 500">Finalizing my course</div></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">Modules</span><span style="font-size: 14px; font-weight: 700">Option Pricing · QAE · Quantum Risk</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Time</span><span class="v">3 h</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Pace</span><span class="v">4:00 <small>/page</small></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Brain Burn</span><span class="v">600 kcal</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">My Alpha</span><div style="display: flex; align-items: center; gap: 8px"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4l9 5"></path><path d="M3 12h10"></path><path d="M3 20l9-5"></path></svg><span class="v" style="font-size: 20px">Still in Superposition</span><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M21 4l-9 5"></path><path d="M21 12H11"></path><path d="M21 20l-9-5"></path></svg></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="position: relative; width: 200px; height: 70px">
+<svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true" style="display: block">
+<path d="M2 2V68H198" fill="none" stroke="#fff" stroke-width="2"></path>
+<polyline points="6.0,7.1 14.2,27.2 22.3,37.9 30.5,43.7 38.7,46.7 46.9,48.4 55.0,49.3 63.2,49.7 71.4,50.0 79.6,50.1 87.7,50.2 95.9,50.2 104.1,50.3 112.3,50.3 120.4,50.3 128.6,50.3 136.8,50.3 145.0,50.3 153.1,50.3 161.3,50.3 169.5,50.3 177.7,50.3 185.8,50.3 194.0,50.3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"></polyline>
+<polyline points="6.0,8.7 14.2,22.5 22.3,32.5 30.5,39.9 38.7,45.3 46.9,49.2 55.0,52.1 63.2,54.2 71.4,55.8 79.6,56.9 87.7,57.7 95.9,58.4 104.1,58.8 112.3,59.1 120.4,59.4 128.6,59.5 136.8,59.7 145.0,59.7 153.1,59.8 161.3,59.9 169.5,59.9 177.7,59.9 185.8,59.9 194.0,60.0" fill="none" stroke="#F7941D" stroke-width="3" stroke-linecap="round"></polyline>
+</svg>
+<div style="position: absolute; right: 0; top: 0; font-size: 9px; line-height: 1.35; text-align: left">
+<div style="color: #fff">- - Monte Carlo</div><div style="color: #F7941D">— QAE</div></div>
+</div>
+<span style="font-size: 11px; font-weight: 500; color: #F2F2F2">Error vs Samples N</span>
+</div>
+</div>
+<div style="position: absolute; left: 16px; right: 12px; bottom: 96px; display: flex; align-items: center; gap: 6px">
+<label for="c1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Comment</label>
+<input id="c1" class="pill" placeholder="Add comment…" style="flex: 1; min-width: 0; box-sizing: border-box; border: none; font-family: Poppins, sans-serif; color: #fff">
+<a href="Props.dc.html" aria-label="Props, 38 so far" style="color: #F7941D; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px; font: 600 13px Poppins, sans-serif; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="color: #fff">38</span></a>
+<a href="Comments.dc.html" aria-label="6 comments" style="color: #fff; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px; font: 600 13px Poppins, sans-serif; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"></path></svg><span>6</span></a>
+<a href="ShareStory.dc.html" aria-label="Share" style="color: #fff; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 40px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="M7 8l5-5 5 5"></path><path d="M5 14v6h14v-6"></path></svg></a>
+</div>
+<nav class="tabbar" aria-label="Main"><a class="tab on" href="Main.dc.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg><span>Feed</span></a><a class="tab" href="Explore.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg><span>Explore</span></a><a class="tab" href="LockIn.dc.html"><span class="fab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><span>Lock in</span></a><a class="tab" href="Clubs.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14c2.2.6 3.5 2.8 3.5 6"></path></svg><span>Groups</span></a><a class="tab" href="Progress.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg><span>You</span></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

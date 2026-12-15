@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Wrapped</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.k{font-size:13px;font-weight:500;color:#F2F2F2;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#FFFFFF;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#000;border-top:1px solid #1C1C1C;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#9C9C9C;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#fff}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#000;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#2A2A2A;color:#BDBDBD;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#000;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #5A5A5A;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(0,0,0,.35)}
+.ghost:hover{color:#fff;border-color:#9C9C9C}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #5A5A5A;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.lab{font-size:13px;font-weight:500;color:#E0E0E0}
+.in{height:52px;width:100%;box-sizing:border-box;background:#161616;border:1px solid #2E2E2E;border-radius:14px;color:#fff;padding:0 16px;font:15px Poppins,sans-serif}
+.in::placeholder{color:#8A8A8A}
+.in:focus{outline:none;border-color:#F7941D}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;border-bottom:1px solid #1C1C1C;color:#fff;text-decoration:none}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9C9C9C;padding:12px 0 2px}
+.sw{width:50px;height:30px;border-radius:15px;background:#3A3A3A;border:none;position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff}
+.sw.on{background:#F7941D}
+.sw.on span{left:23px}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #3A3A3A;background:transparent;color:#fff;font:500 14px Poppins,sans-serif;cursor:pointer}
+.chip.on{border-color:#F7941D;color:#F7941D;background:rgba(247,148,29,.1)}
+.follow{height:34px;padding:0 16px;border-radius:17px;border:none;background:#F7941D;color:#000;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.following{height:34px;padding:0 14px;border-radius:17px;border:1.5px solid #3A3A3A;background:transparent;color:#fff;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:#161616;border:1px solid #2A2A2A}
+.seg button{height:40px;border-radius:10px;border:none;background:transparent;color:#BDBDBD;font:600 14px Poppins,sans-serif;cursor:pointer}
+.seg button.on{background:#F7941D;color:#000}
+.mut{color:#9C9C9C}
+.dot{width:8px;height:8px;border-radius:4px;background:#3A3A3A}
+.dot.on{width:22px;background:#F7941D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #000; color: #fff; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: #3A3A3A; filter: grayscale(1) brightness(0.55); display: flex; align-items: flex-start; justify-content: center; padding-top: 76px; box-sizing: border-box; color: #D0D0D0; font-size: 12px">Drop your best session photo here</div>
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: rgba(0,0,0,0.2)"></div>
+<div style="position: absolute; left: 12px; right: 12px; top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px"><span style="height: 3px; border-radius: 2px; background: #fff"></span><span style="height: 3px; border-radius: 2px; background: #fff"></span><span style="height: 3px; border-radius: 2px; background: #fff"></span><span style="height: 3px; border-radius: 2px; background: rgba(255,255,255,.3)"></span><span style="height: 3px; border-radius: 2px; background: rgba(255,255,255,.3)"></span><span style="height: 3px; border-radius: 2px; background: rgba(255,255,255,.3)"></span></div>
+<a href="Progress.dc.html" class="round" aria-label="Close" style="position: absolute; right: 12px; top: 26px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div class="ov" style="position: absolute; left: 30px; right: 30px; top: 70px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Qubi celebrating"><path d="M30 62 L14 40" stroke="#C9690A" stroke-width="6" stroke-linecap="round"></path><path d="M90 62 L106 40" stroke="#C9690A" stroke-width="6" stroke-linecap="round"></path><rect x="16" y="20" width="7" height="3.5" rx="1" fill="#fff" transform="rotate(12 16 20)"></rect><rect x="100" y="18" width="7" height="3.5" rx="1" fill="#F7941D" transform="rotate(-20 100 18)"></rect><rect x="30" y="8" width="7" height="3.5" rx="1" fill="#F7941D" transform="rotate(30 30 8)"></rect><rect x="92" y="6" width="7" height="3.5" rx="1" fill="#fff" transform="rotate(8 92 6)"></rect><rect x="8" y="54" width="7" height="3.5" rx="1" fill="#fff" transform="rotate(-30 8 54)"></rect><rect x="112" y="56" width="7" height="3.5" rx="1" fill="#F7941D" transform="rotate(15 112 56)"></rect><g transform="rotate(-12 60 70)"><path d="M6 70 A54 13 0 0 1 114 70" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path></g><path d="M60 30 L60 18" stroke="#C9690A" stroke-width="3" stroke-linecap="round"></path><circle cx="60" cy="14" r="4.5" fill="#fff"></circle><ellipse cx="47" cy="97" rx="9" ry="5" fill="#C9690A"></ellipse><ellipse cx="73" cy="97" rx="9" ry="5" fill="#C9690A"></ellipse><circle cx="60" cy="62" r="34" fill="#F7941D"></circle><ellipse cx="48" cy="44" rx="9" ry="5" fill="#FFB561" opacity="0.7" transform="rotate(-25 48 44)"></ellipse><ellipse cx="40" cy="67" rx="5" ry="3" fill="#E5731A"></ellipse><ellipse cx="80" cy="67" rx="5" ry="3" fill="#E5731A"></ellipse><ellipse cx="48" cy="55" rx="8" ry="9.5" fill="#fff"></ellipse><ellipse cx="72" cy="55" rx="8" ry="9.5" fill="#fff"></ellipse><circle cx="49" cy="56" r="4.4" fill="#141414"></circle><circle cx="73" cy="56" r="4.4" fill="#141414"></circle><circle cx="50.6" cy="54" r="1.5" fill="#fff"></circle><circle cx="74.6" cy="54" r="1.5" fill="#fff"></circle><path d="M51 67 Q60 82 69 67 Z" fill="#141414"></path><path d="M55 73 Q60 77 65 73" fill="#E5484D"></path><g transform="rotate(-12 60 70)"><path d="M6 70 A54 13 0 0 0 114 70" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path></g></svg>
+<div style="font-size: 13px; font-weight: 600; color: #F7941D; letter-spacing: .1em">STUDYA WRAPPED 2026</div>
+<div style="font-size: 28px; font-weight: 700; line-height: 1.15">Your year in study</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Total Time</span><span class="v">412 h</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Sessions</span><span class="v">286</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Top Subject</span><span class="v">Organic Chemistry</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Longest Streak</span><span class="v">41 days</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">Study Personality</span><div style="display: flex; align-items: center; gap: 8px"><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4l9 5"></path><path d="M3 12h10"></path><path d="M3 20l9-5"></path></svg><span class="v" style="font-size: 20px">The Night Grinder</span><svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M21 4l-9 5"></path><path d="M21 12H11"></path><path d="M21 20l-9-5"></path></svg></div></div>
+<span style="font-size: 13px; color: #E0E0E0">You studied more than 94% of people in Kigali.</span>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 28px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center"><a href="WrappedSubjects.dc.html" class="cta">Next</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

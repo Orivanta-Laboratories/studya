@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Session type (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(255,255,255,0.92)}
+.k{font-size:13px;font-weight:500;color:#1A1A1A;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#141414;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#FFFFFF;border-top:1px solid #E6E6E6;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#666666;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#141414}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#E0E0E0;color:#555555;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#0A0A0A;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#0A0A0A;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #BDBDBD;color:#141414;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(255,255,255,0.8)}
+.ghost:hover{color:#141414;border-color:#666666}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #BDBDBD;background:rgba(255,255,255,0.85);color:#141414;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.lab{font-size:13px;font-weight:500;color:#333333}
+.in{height:52px;width:100%;box-sizing:border-box;background:#F1F1F1;border:1px solid #D9D9D9;border-radius:14px;color:#141414;padding:0 16px;font:15px Poppins,sans-serif}
+.in::placeholder{color:#8A8A8A}
+.in:focus{outline:none;border-color:#F7941D}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;border-bottom:1px solid #E6E6E6;color:#141414;text-decoration:none}
+.sec{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#666666;padding:12px 0 2px}
+.sw{width:50px;height:30px;border-radius:15px;background:#CCCCCC;border:none;position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFD}
+.sw.on{background:#F7941D}
+.sw.on span{left:23px}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #CCCCCC;background:transparent;color:#141414;font:500 14px Poppins,sans-serif;cursor:pointer}
+.chip.on{border-color:#F7941D;color:#F7941D;background:rgba(247,148,29,.1)}
+.follow{height:34px;padding:0 16px;border-radius:17px;border:none;background:#F7941D;color:#0A0A0A;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.following{height:34px;padding:0 14px;border-radius:17px;border:1.5px solid #CCCCCC;background:transparent;color:#141414;font:600 13px Poppins,sans-serif;cursor:pointer;flex-shrink:0}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:#F1F1F1;border:1px solid #E0E0E0}
+.seg button{height:40px;border-radius:10px;border:none;background:transparent;color:#555555;font:600 14px Poppins,sans-serif;cursor:pointer}
+.seg button.on{background:#F7941D;color:#0A0A0A}
+.mut{color:#666666}
+.dot{width:8px;height:8px;border-radius:4px;background:#CCCCCC}
+.dot.on{width:22px;background:#F7941D}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; color: #141414; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div style="position: absolute; left: 12px; right: 12px; top: 12px; height: 48px; display: flex; align-items: center; justify-content: space-between; z-index: 2"><a href="LockIn-light.dc.html" class="round" aria-label="Back" style="text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span class="ov" style="font-weight: 600; font-size: 16px">Session type</span><span style="width: 44px"></span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 72px;  display: flex; flex-direction: column; gap: 10px; ">
+<div class="ov"><div style="font-size: 22px; font-weight: 700; line-height: 1.15">What kind of session?</div><div style="font-size: 13px; font-weight: 500; color: #333333; margin-top: 4px; line-height: 1.45">Like a run vs. a race. Each type has its own records.</div></div><a href="LockIn-light.dc.html" style="border: 1px solid #E0E0E0; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Sprint</div><div class="mut" style="font-size: 12px; line-height: 1.35">Short and sharp. Great for warm-ups.</div></div><span style="font-size: 13px; font-weight: 600; color: #555555">25 min</span></a><a href="LockIn-light.dc.html" style="border: 2px solid #F7941D; background: rgba(247,148,29,.08); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Deep Work</div><div class="mut" style="font-size: 12px; line-height: 1.35">The classic Deep Lock. Counts for streaks.</div></div><span style="font-size: 13px; font-weight: 600; color: #F7941D">90 min</span></a><a href="LockIn-light.dc.html" style="border: 1px solid #E0E0E0; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"></circle><path d="M6 20l4-5 3 2 1-5 4 3"></path><path d="M9 9l4-2 3 3"></path></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Marathon</div><div class="mut" style="font-size: 12px; line-height: 1.35">3 hours or more. Breaks are timed.</div></div><span style="font-size: 13px; font-weight: 600; color: #555555">3 h+</span></a><a href="LockIn-light.dc.html" style="border: 1px solid #E0E0E0; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Exam Cram</div><div class="mut" style="font-size: 12px; line-height: 1.35">Follows your exam plan. Everything muted.</div></div><span style="font-size: 13px; font-weight: 600; color: #555555">Plan</span></a><a href="LockIn-light.dc.html" style="border: 1px solid #E0E0E0; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"></rect><path d="M8 7V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4"></path></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Recall</div><div class="mut" style="font-size: 12px; line-height: 1.35">Flashcards and quizzes from your notes.</div></div><span style="font-size: 13px; font-weight: 600; color: #555555">20 min</span></a><a href="LockIn-light.dc.html" style="border: 1px solid #E0E0E0; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; color: #141414; text-decoration: none"><div style="width: 46px; height: 46px; border-radius: 23px; border: 2px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14c2.2.6 3.5 2.8 3.5 6"></path></svg></div><div style="flex: 1; min-width: 0"><div style="font-size: 16px; font-weight: 700">Group Room</div><div class="mut" style="font-size: 12px; line-height: 1.35">Lock in live with your group.</div></div><span style="font-size: 13px; font-weight: 600; color: #555555">Any</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

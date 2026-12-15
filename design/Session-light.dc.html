@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studya – Locked in (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#F7941D}a:hover{color:#FFB25C}
+.ov{text-shadow:0 1px 10px rgba(255,255,255,0.92)}
+.k{font-size:13px;font-weight:500;color:#1A1A1A;line-height:1.3}
+.v{font-size:26px;font-weight:700;color:#141414;line-height:1.15;letter-spacing:-0.01em}
+.v small{font-size:22px;font-weight:700}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;background:#FFFFFF;border-top:1px solid #E6E6E6;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#666666;text-decoration:none;min-width:60px;min-height:48px;justify-content:center}
+.tab:hover{color:#141414}
+.tab.on{color:#F7941D}
+.fab{width:52px;height:52px;border-radius:26px;border:2.5px solid #F7941D;color:#F7941D;background:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-top:-18px}
+.pill{height:48px;border-radius:24px;background:#E0E0E0;color:#555555;display:flex;align-items:center;padding:0 20px;font-size:15px}
+.cta{height:54px;border-radius:27px;background:#F7941D;color:#0A0A0A;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}
+.cta:hover{color:#0A0A0A;background:#FFA63D}
+.ghost{height:50px;border-radius:25px;border:1.5px solid #BDBDBD;color:#141414;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;background:rgba(255,255,255,0.8)}
+.ghost:hover{color:#141414;border-color:#666666}
+.round{width:44px;height:44px;border-radius:22px;border:1.5px solid #BDBDBD;background:rgba(255,255,255,0.85);color:#141414;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; color: #141414; font-family: Poppins, system-ui, sans-serif; box-sizing: border-box">
+<div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; bottom: 0px; background: #CCCCCC; filter: grayscale(1) brightness(1.08); display: flex; align-items: flex-start; justify-content: center; padding-top: 76px; box-sizing: border-box; color: #444444; font-size: 12px">Drop a study photo here</div>
+<div class="ov" style="position: absolute; left: 24px; right: 24px; top: 96px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="width: 66px; height: 66px; border-radius: 50%; border: 2.5px solid #F7941D; color: #F7941D; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"></path><path d="M7 15h10"></path></svg></div>
+<div><div style="font-size: 28px; font-weight: 700; line-height: 1.15">Organic Chemistry</div><div style="font-size: 13px; font-weight: 500">Locked in · Deep Lock</div></div>
+<a href="TimeUp-light.dc.html" style="display: flex; flex-direction: column; align-items: center; color: #141414; text-decoration: none"><span class="k">Time Left</span><span style="font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em">58:42</span></a>
+<div style="width: 220px; height: 4px; border-radius: 2px; background: rgba(0,0,0,0.113); overflow: hidden"><div style="width: 35%; height: 100%; background: #F7941D"></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0"><span class="k">Elapsed</span><span class="v">31:18</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">Pages</span>
+<div style="display: flex; align-items: center; gap: 12px"><span class="v">{{pages}}</span><button onClick="{{addPage}}" aria-label="Add a page" style="width: 34px; height: 34px; border-radius: 17px; border: 2px solid #F7941D; background: rgba(255,255,255,0.85); color: #F7941D; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span class="k">Pace</span><span class="v">{{pace}} <small>/page</small></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span class="k">Studying With</span>
+<div style="display: flex; align-items: center; gap: 8px"><div style="display: flex"><div style="width: 30px; height: 30px; border-radius: 50%; background: #D6D6D6; border: 2px solid #F7941D; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 10px; color: #141414; flex-shrink: 0">IN</div><div style="margin-left: -8px"><div style="width: 30px; height: 30px; border-radius: 50%; background: #BDBDBD; border: 2px solid #F7941D; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 10px; color: #141414; flex-shrink: 0">DM</div></div></div><span style="font-size: 16px; font-weight: 700">Ines, Daniel +2</span></div></div>
+</div>
+<div class="ov" style="position: absolute; left: 24px; right: 24px; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center">
+<a href="Emergency-light.dc.html" style="font-size: 14px; font-weight: 600; color: #141414">Emergency unlock</a>
+<span style="font-size: 11px; color: #444444">Ends the session unfinished and breaks your streak</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pages: 12 }; }
+  renderVals() {
+    const pages = this.state.pages;
+    const secs = Math.round((31 * 60 + 18) / Math.max(pages, 1));
+    return {
+      pages: pages,
+      pace: Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0'),
+      addPage: () => this.setState({ pages: this.state.pages + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>
