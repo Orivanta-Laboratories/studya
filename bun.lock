@@ -27,6 +27,7 @@
         "@orpc/client": "catalog:",
         "@orpc/tanstack-query": "catalog:",
         "@studya/api": "workspace:*",
+        "@studya/auth": "workspace:*",
         "@tanstack/react-form": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@varlock/expo-integration": "1.2.2",
@@ -100,6 +101,7 @@
         "@orpc/server": "catalog:",
         "@orpc/tanstack-query": "catalog:",
         "@studya/api": "workspace:*",
+        "@studya/auth": "workspace:*",
         "@studya/ui": "workspace:*",
         "@swc/helpers": "^0.5.24",
         "@tanstack/react-form": "catalog:",
@@ -136,6 +138,7 @@
         "@orpc/zod": "catalog:",
         "@studya/auth": "workspace:*",
         "@studya/db": "workspace:*",
+        "drizzle-orm": "catalog:",
         "zod": "catalog:",
       },
       "devDependencies": {

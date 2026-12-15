@@ -1,25 +1,26 @@
 {
-  "name": "@studya/api",
-  "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./*": "./src/*.ts"
-  },
-  "scripts": {
-    "build": "tsc -b",
-    "check-types": "tsc -b"
-  },
-  "dependencies": {
-    "@orpc/client": "catalog:",
-    "@orpc/openapi": "catalog:",
-    "@orpc/server": "catalog:",
-    "@orpc/zod": "catalog:",
-    "@studya/auth": "workspace:*",
-    "@studya/db": "workspace:*",
-    "zod": "catalog:"
-  },
-  "devDependencies": {
-    "@studya/config": "workspace:*",
-    "typescript": "^6.0.3"
-  }
+	"name": "@studya/api",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"check-types": "tsc -b"
+	},
+	"dependencies": {
+		"@orpc/client": "catalog:",
+		"@orpc/openapi": "catalog:",
+		"@orpc/server": "catalog:",
+		"@orpc/zod": "catalog:",
+		"@studya/auth": "workspace:*",
+		"@studya/db": "workspace:*",
+		"drizzle-orm": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@studya/config": "workspace:*",
+		"typescript": "^6.0.3"
+	}
 }
