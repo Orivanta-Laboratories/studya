@@ -1,12 +1,14 @@
-import { defineConfig } from "drizzle-kit";
 import "varlock/auto-load";
+import { defineConfig } from "drizzle-kit";
+
+import { ENV } from "./src/env";
 
 export default defineConfig({
-  schema: "./src/schema/index.ts",
-  out: "./src/migrations",
-  dialect: "postgresql",
-  schemaFilter: ["public"],
-  dbCredentials: {
-    url: process.env.DATABASE_URL || "",
-  },
+	schema: "./src/schema/index.ts",
+	out: "./src/migrations",
+	dialect: "postgresql",
+	schemaFilter: ["public"],
+	dbCredentials: {
+		url: ENV.DATABASE_URL_UNPOOLED,
+	},
 });

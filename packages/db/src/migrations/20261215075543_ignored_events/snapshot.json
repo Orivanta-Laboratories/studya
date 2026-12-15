@@ -1,0 +1,66 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "b90e827c-d5fa-4759-ae76-d08d738cf2e4",
+	"prevIds": ["035271e6-b799-4e96-a317-7649648081a1"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "event_ignored_reason"],
+			"writes": [
+				"s|enum|public.event_ignored_reason",
+				"n|enum|public.event_ignored_reason",
+				"e|enum|public.event_ignored_reason",
+				"n|type|public.event_ignored_reason"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": [
+				"column",
+				"public",
+				"session_event",
+				"ignored_reason"
+			],
+			"writes": [
+				"s|col|public.session_event.ignored_reason",
+				"n|col|public.session_event.ignored_reason",
+				"e|col|public.session_event.ignored_reason"
+			],
+			"reads": [
+				"n|tbl|public.session_event",
+				"n|sch|public",
+				"n|enum|public.event_ignored_reason"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "event_ignored_reason",
+				"values": ["not_tracking_device"],
+				"entityType": "enums"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "session_event",
+				"name": "ignored_reason",
+				"type": "event_ignored_reason",
+				"typeSchema": "public",
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		}
+	]
+}
