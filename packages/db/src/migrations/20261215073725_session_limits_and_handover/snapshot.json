@@ -1,0 +1,268 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "035271e6-b799-4e96-a317-7649648081a1",
+  "prevIds": [
+    "95f29d41-683c-43cb-b199-947ee5f2a589"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "session_event_kind"
+      ],
+      "writes": [
+        "s|enum|public.session_event_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "study_session"
+      ],
+      "writes": [
+        "s|ck|public.study_session.study_session_planned_ck",
+        "n|ck|public.study_session.study_session_planned_ck",
+        "e|ck|public.study_session.study_session_planned_ck",
+        "n|con|public.study_session.study_session_planned_ck"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public",
+        "e|col|public.study_session.planned_minutes"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "session_event",
+        "device_id"
+      ],
+      "writes": [
+        "s|col|public.session_event.device_id",
+        "n|col|public.session_event.device_id",
+        "e|col|public.session_event.device_id"
+      ],
+      "reads": [
+        "n|tbl|public.session_event",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "study_session",
+        "extended_minutes"
+      ],
+      "writes": [
+        "s|col|public.study_session.extended_minutes",
+        "n|col|public.study_session.extended_minutes",
+        "e|col|public.study_session.extended_minutes"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "study_session",
+        "device_id"
+      ],
+      "writes": [
+        "s|col|public.study_session.device_id",
+        "n|col|public.study_session.device_id",
+        "e|col|public.study_session.device_id"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "study_session",
+        "planned_minutes"
+      ],
+      "writes": [
+        "s|colprop|public.study_session.planned_minutes.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public",
+        "n|col|public.study_session.planned_minutes"
+      ],
+      "sqlHash": "207ea5c25c82808a"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "study_session",
+        "study_session_one_active_uq"
+      ],
+      "writes": [
+        "s|idx|public.study_session_one_active_uq",
+        "n|idx|public.study_session_one_active_uq",
+        "e|idx|public.study_session_one_active_uq",
+        "n|rel|public.study_session_one_active_uq"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public",
+        "n|col|public.study_session.user_id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "study_session"
+      ],
+      "writes": [
+        "s|ck|public.study_session.study_session_length_ck",
+        "n|ck|public.study_session.study_session_length_ck",
+        "e|ck|public.study_session.study_session_length_ck",
+        "n|con|public.study_session.study_session_length_ck"
+      ],
+      "reads": [
+        "n|tbl|public.study_session",
+        "n|sch|public",
+        "n|col|public.study_session.planned_minutes",
+        "n|col|public.study_session.extended_minutes"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "session_event",
+        "name": "device_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_session",
+        "name": "extended_minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_session",
+        "name": "device_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_session",
+        "name": "study_session_one_active_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'active'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_session",
+        "name": "study_session_length_ck",
+        "value": "\"planned_minutes\" > 0 and \"extended_minutes\" between 0 and 30 and \"planned_minutes\" + \"extended_minutes\" <= 240",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"study_session\",\"study_session_planned_ck\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"session_event_kind\"]",
+      "set": {
+        "values": [
+          "pause",
+          "resume",
+          "break_start",
+          "break_end",
+          "pages_logged",
+          "blocked_app_opened",
+          "emergency_unlock",
+          "interrupted",
+          "extended",
+          "transferred"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"study_session\",\"planned_minutes\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

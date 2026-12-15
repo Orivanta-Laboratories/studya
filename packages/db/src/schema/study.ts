@@ -43,6 +43,8 @@ export const sessionEventKind = pgEnum("session_event_kind", [
   "blocked_app_opened",
   "emergency_unlock",
   "interrupted",
+  "extended",
+  "transferred",
 ]);
 
 /** Something you study. No owner means it's on the shared list. */
@@ -80,8 +82,12 @@ export const studySession = pgTable(
     type: sessionType("type").notNull(),
     mode: lockMode("mode").notNull(),
     status: sessionStatus("status").default("active").notNull(),
-    // Empty for open-ended sessions, such as group rooms.
-    plannedMinutes: integer("planned_minutes"),
+    // Chosen at the start. The server never counts more than this, plus any extension.
+    plannedMinutes: integer("planned_minutes").notNull(),
+    // One extension when time's up, up to 30 minutes. The 4-hour cap still holds.
+    extendedMinutes: integer("extended_minutes").default(0).notNull(),
+    // The device tracking this session now. Changes on a handover.
+    deviceId: text("device_id").notNull(),
     startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
     endedAt: timestamp("ended_at", { withTimezone: true }),
     // Where the user was, e.g. "Africa/Kigali". Decides which day this counts for,
@@ -99,7 +105,14 @@ export const studySession = pgTable(
   (table) => [
     index("study_session_user_started_idx").on(table.userId, table.startedAt),
     index("study_session_subject_idx").on(table.subjectId),
-    check("study_session_planned_ck", sql`${table.plannedMinutes} > 0`),
+    // Only one active session per user, across all their devices.
+    uniqueIndex("study_session_one_active_uq")
+      .on(table.userId)
+      .where(sql`${table.status} = 'active'`),
+    check(
+      "study_session_length_ck",
+      sql`${table.plannedMinutes} > 0 and ${table.extendedMinutes} between 0 and 30 and ${table.plannedMinutes} + ${table.extendedMinutes} <= 240`,
+    ),
     check("study_session_totals_ck", sql`${table.studiedSeconds} >= 0 and ${table.pages} >= 0`),
     check("study_session_end_ck", sql`${table.endedAt} >= ${table.startedAt}`),
     check(
@@ -119,6 +132,8 @@ export const sessionEvent = pgTable(
       .notNull()
       .references(() => studySession.id, { onDelete: "cascade" }),
     kind: sessionEventKind("kind").notNull(),
+    // Which device sent it. Events from a device after it handed over are ignored.
+    deviceId: text("device_id").notNull(),
     occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull(),
     receivedAt: timestamp("received_at", { withTimezone: true }).defaultNow().notNull(),
     // Extra detail per kind. Never which app was opened: we promise not to know.
